@@ -1,0 +1,43 @@
+{
+  "name": "@leberkas-org/vitepress-likec4",
+  "version": "0.1.0",
+  "description": "VitePress plugin for LikeC4 architecture diagrams",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "vitepress",
+    "likec4",
+    "architecture",
+    "diagrams",
+    "c4"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leberkas-org/vitepress-likec4"
+  },
+  "peerDependencies": {
+    "likec4": ">=1.33.0",
+    "vitepress": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "likec4": "^1.56.0",
+    "typescript": "^5.7.0",
+    "vitepress": "^1.6.0"
+  }
+}
