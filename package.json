@@ -1,6 +1,6 @@
 {
   "name": "@leberkas-org/vitepress-likec4",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "VitePress plugin for LikeC4 architecture diagrams",
   "type": "module",
   "main": "./dist/index.js",
