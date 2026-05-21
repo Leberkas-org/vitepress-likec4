@@ -10,25 +10,25 @@ export interface LikeC4Options {
   height?: string
 }
 
-function likec4CodegenPlugin(docsDir: string, source: string) {
-  const sourceDir = resolve(docsDir, source)
-  const outFile = resolve(docsDir, 'public', 'likec4-views.js')
-
-  function runCodegen() {
-    const require = createRequire(resolve(docsDir, 'package.json'))
-    const likec4Bin = resolve(dirname(require.resolve('likec4/package.json')), 'bin', 'likec4.mjs')
-
-    execFileSync(process.execPath, [
-      likec4Bin, 'codegen', 'webcomponent',
-      '-o', outFile,
-      sourceDir,
-    ], { stdio: 'inherit' })
-  }
+function likec4CodegenPlugin(source: string) {
+  let root = ''
 
   return {
     name: 'vitepress-likec4',
+    configResolved(config: { root: string }) {
+      root = config.root
+    },
     buildStart() {
-      runCodegen()
+      const sourceDir = resolve(root, source)
+      const outFile = resolve(root, 'public', 'likec4-views.js')
+      const require = createRequire(resolve(root, 'package.json'))
+      const likec4Bin = resolve(dirname(require.resolve('likec4/package.json')), 'bin', 'likec4.mjs')
+
+      execFileSync(process.execPath, [
+        likec4Bin, 'codegen', 'webcomponent',
+        '-o', outFile,
+        sourceDir,
+      ], { stdio: 'inherit' })
     },
   }
 }
@@ -94,7 +94,7 @@ export function withLikeC4(
       ...config.vite,
       plugins: [
         ...(Array.isArray(config.vite?.plugins) ? config.vite!.plugins : []),
-        likec4CodegenPlugin(config.srcDir ?? '.', source),
+        likec4CodegenPlugin(source),
       ] as any,
     },
   }
