@@ -1,0 +1,44 @@
+specification {
+  element actor {
+    style {
+      shape person
+    }
+  }
+  element system
+  element service
+  element database
+}
+
+model {
+  customer = actor 'Customer' {
+    description 'End user of the platform'
+  }
+
+  webApp = system 'Web Application' {
+    description 'Customer-facing web application'
+
+    frontend = service 'Frontend' {
+      description 'Single-page application'
+    }
+
+    backend = service 'Backend API' {
+      description 'REST API server'
+    }
+
+    db = database 'Database' {
+      description 'PostgreSQL database'
+    }
+  }
+
+  customer -> frontend 'Uses'
+  frontend -> backend 'Calls API'
+  backend -> db 'Reads/Writes'
+}
+
+views {
+  view index of webApp {
+    title 'Web Application Overview'
+    include *
+    include customer
+  }
+}

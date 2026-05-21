@@ -1,2 +1,5 @@
 node_modules/
 dist/
+example/docs/public/likec4-views.js
+example/docs/.vitepress/cache/
+example/docs/.vitepress/dist/

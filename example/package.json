@@ -1,0 +1,14 @@
+{
+  "name": "vitepress-likec4-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs"
+  },
+  "devDependencies": {
+    "@leberkas-org/vitepress-likec4": "file:..",
+    "likec4": "^1.56.0",
+    "vitepress": "^1.6.0"
+  }
+}
