@@ -26,9 +26,13 @@
     "c4"
   ],
   "license": "MIT",
+  "homepage": "https://github.com/Leberkas-org/vitepress-likec4#readme",
+  "bugs": {
+    "url": "https://github.com/Leberkas-org/vitepress-likec4/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/leberkas-org/vitepress-likec4"
+    "url": "https://github.com/Leberkas-org/vitepress-likec4"
   },
   "peerDependencies": {
     "likec4": ">=1.33.0",
